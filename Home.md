@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The CIA Rock integration allows for requesting and management of CIA background checks. It supports both traditional background check requests as well as E-Consent requests which takes care of signed consent on your behalf. It follows standard practice for background checks in Rock and does not modify the database schema.
+The CIA Rock integration allows for requesting and management of volunteer and employee background checks. Requests can be made manually or by electronic consent forms which results in a paperless background check process. It follows standard practice for background checks in Rock and does not modify the database schema.
 
 ## Installation
 
