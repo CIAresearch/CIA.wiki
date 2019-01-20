@@ -12,7 +12,7 @@ The plug-in contains dlls, ascx controls and an image. Once installed Rock will 
 
 The configuration is located at Admin Tools > System Settings > CIA
 ![https://i.imgur.com/QQQ7fpl.png](https://i.imgur.com/QQQ7fpl.png)
-Enter your credentials and click Validate. Once validated you can then save your settings.
+Enter your credentials and click Validate. Once validated you can then save your settings. CIA offers customized volunteer and employee background check packages. If you have not already discussed the available options for your organization please contact our sales department at 214-382-2727 ext. 2 or Sales@ciaresearch.com. 
 
 
 You will need to set CIA as your default background check provider by clicking the button at the top of the settings.
