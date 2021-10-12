@@ -3,14 +3,14 @@ This document is a general overview of how to set up automation of renewing back
 The normal workflow that comes with the CIA plugin works well for initiating a new background check from a user’s profile. You will need a different workflow for automating renewals. You can [download this workflow here](https://raw.githubusercontent.com/CIAresearch/CIA/master/AutoRenewBackgroundCheck.json).
 
 ### The Workflow
-Once you have downloaded the workflow go to Rock>Admin Tools > Power Tools > Workflow Import/Export. On the right site of the page, upload the file and select the category. Click Import to import the workflow into Rock.
+Once you have downloaded the workflow export file go to Rock>Admin Tools > Power Tools > Workflow Import/Export. On the right site of the page, upload the file and select the category. Click Import to import the workflow into Rock.
 
 ![](https://i.imgur.com/UokZYga.png)
 
 ### The Dataview
-Create a dataview of people who you want to have their background check renewed. In the example below I have chosen to create a dataview of people who it has been 2 years since their last background check. You should adjust your dataview’s filters based on your needs.
+Create a dataview of people who you want to have their background check renewed. In the example below I have chosen to create a dataview of people who it has been 2 years or more since their last background check. You should adjust your dataview’s filters based on your needs.
 
-![](https://i.imgur.com/ShyEYeV.png)
+![](https://i.imgur.com/Td8ji1N.png)
 
 ### The Group
 Create a new group to sync your volunteers into. This will act as the go between the dataview and our renewal workflow.
