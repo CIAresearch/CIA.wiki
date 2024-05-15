@@ -2,65 +2,91 @@
 
 ## Introduction
 
-The CIA Rock integration allows for requesting and management of volunteer and employee background checks. Requests can be made manually or by electronic consent forms which results in a paperless background check process. It follows standard practice for background checks in Rock and does not modify the database schema.
+With the latest CIA Rock integration, users gain access to up-to-date information, enabling informed decision-making. Clear Investigative Advantage delivers meticulous background checks, covering everything from employment history to criminal records, ensuring accuracy and compliance.
 
-## Installation
+Leverage the power of this plugin to streamline and enhance your background check processes. Experience automated notifications, simplified profile updates, and customizable features tailored to your needs—all seamlessly integrated within Rock.
+
+New Functions:
+*  Automated Package Management
+*  Automatic Background Check Renewals
+
+
+## Setup
+
 
 The plug-in contains dlls, ascx controls and an image. Once installed Rock will restart and it will run migrations to configure Rock.
 
 ## Configuration
 
-The configuration is located at Admin Tools > System Settings > CIA
-![https://i.imgur.com/QQQ7fpl.png](https://i.imgur.com/QQQ7fpl.png)
-Enter your credentials and click Validate. Once validated you can then save your settings. CIA offers customized volunteer and employee background check packages. If you have not already discussed the available options for your organization please contact our sales department at 214-382-2727 ext. 2 or Sales@ciaresearch.com. 
+After installing the plugin from the Rock shop, you’ll need to do some basic setup to configure Rock to communicate with CIA. 
+1.	Navigate to your new plugin by going to Admin Tools>System Settings>CIA
+
+![image](https://github.com/CIAresearch/CIA/assets/495787/ebaab13d-86fc-4d3c-97b7-0b81f0efa3b1)
+
+2.	Add CIA credentials and validate.  
+ 
+![image](https://github.com/CIAresearch/CIA/assets/495787/78d43ac6-4abc-459a-b4ed-bd5ab74bd5d3)
+
+After adding credentials, CIA will indicate on the screen if your credentials were successfully validated. Click 'Save,' and CIA will automatically load your background check packages. This new functionality bypasses the need to manage packages manually in Rock, enhancing the UI experience for staff.
+
+Your Rock database will now establish a secure connection with CIA, enabling communication and access to background check services.  If you don’t have an account with CIA, you can request one from this page or visit their site https://www.ciaresearch.com/ to activate an account. 
+
+3.	Enable CIA as your default background check provider.
+The first time you launch CIA, click on the button to set CIA as your default provider.  
+![image](https://github.com/CIAresearch/CIA/assets/495787/ee92496e-dd40-44cd-9107-6a983990176c)
+
+Enabling this default setting will set your background check action on the person profile.
+
+![image](https://github.com/CIAresearch/CIA/assets/495787/c9961f55-b50f-4b4a-babd-a529bf010c52)
+
+## Usage
+Once you’ve finished the setup instructions, you’re ready to start requesting background checks through Rock.
+
+To order a Background check:
+1.	From a person’s profile, click the Actions icon and choose Background Check (CIA). 
+
+![image](https://github.com/CIAresearch/CIA/assets/495787/1b33329f-564f-49d0-8f6c-c1c3f4cd7097)
+
+2.	The Background check workflow will start. The next screen will show you who you requested the background check for, with an option for e-consent.
+
+![image](https://github.com/CIAresearch/CIA/assets/495787/23cfdf6e-cca0-467a-bfd1-b1899c4d3a59)
+
+a.	Start the request by entering a Social Security Number or use e-consent.
+b.	To use e-consent choose yes “I have signed consent…”. Add a custom message for the e-consent. This provides a way to request a background check without a Social Security number, using only their email. This gives extra assurance for volunteers who may not want to provide their number.
+
+3.	Once launched, the background check is passed to the security administrator for review. The administrator can then approve, deny, update, make changes, or auto complete the check if it comes back without any alerts or issues.
+
+![image](https://github.com/CIAresearch/CIA/assets/495787/bb7719ae-76ac-46ca-855c-b32e0eddf238)
+
+To Automatically re-run a background check: 
+a.	Navigate to the person profile>Extended Attributes>Safety & Security. Here, you’ll find a new attribute titled “Auto Renewal Days”.
+b.	Enter the number of days to wait before re-running a background check. This number can be unique to everyone. A system job and workflow will launch a new background check request when the specified number of days is reached.
 
 
-You will need to set CIA as your default background check provider by clicking the button at the top of the settings.
-![https://i.imgur.com/LHv2Nnq.png](https://i.imgur.com/LHv2Nnq.png)
+Administrator Management of Requests in Rock:
+Background check results can be found in 3 places:
+a.	The CIA background check page, which lists the checks and their status. Access this page through System Settings>CIA.
+b.	Safety & Security attributes on a person’s profile.
+c.	Workflow results on the “Background Check (CIA)” workflow.
+       The "Cleared and Serving Report," included with the plugin, is a valuable tool for managing background check requests. (Navigation: Installed Plugins > CIA > Cleared and Serving Report)
 
-## Managing Packages
+a.	 Use this feature to filter for one individual or a list of individuals for whom you wish to initiate a background check.
+![image](https://github.com/CIAresearch/CIA/assets/495787/bfed2630-de27-409c-b229-92ba370338fd)
 
-Your available background check packages are on the CIA setting page. You can update which packages Rock knows about by adding them to a defined type. Simply go to Admin Tools > General Settings > Defined Types and select CIA Background Check Packages.
-![https://i.imgur.com/gZKiCsC.png](https://i.imgur.com/gZKiCsC.png)
+b.	To launch the process, click the gear icon at the top of the list and select your desired background check workflow.
 
-Clicking on a package will open the editor for it. You can select if the package is an E-Consent package and the package name or E-Consent Id.
-![https://i.imgur.com/WYmwNEI.png](https://i.imgur.com/WYmwNEI.png)
+![image](https://github.com/CIAresearch/CIA/assets/495787/8010cf45-0aa9-4ca9-9ee6-bfdf05b57caa)
 
-## How To Perform A Background Check
+## Under the Hood
+The CIA plugin is powered by workflows and system jobs to keep your process running seamlessly. Here is more information about your included functions:
 
-### Step 1: Ministry Leader Makes Request
+1.	Background Check Workflows: The background check workflow is responsible for handling the process of requesting background checks, updating lists, sending notifications, and updating attributes. It serves as the backbone of the background check functionality within Rock. The second workflow is the new "Automatic Background Check Renewal," which runs the new auto-renewal process mentioned above. 
 
-To launch a new request go to the applicants profile, click actions, and select Background Check (CIA)
-![https://i.imgur.com/vGVkThX.png](https://i.imgur.com/vGVkThX.png)
+![image](https://github.com/CIAresearch/CIA/assets/495787/1443216d-37f7-4eb7-b8f4-d24387dde151)
 
-You will start a new background check workflow. Enter the required information. If you did not receive permission to run the check, indicate as much and CIA can request permission on your behalf.
-![https://i.imgur.com/n4dD0EE.png](https://i.imgur.com/n4dD0EE.png)
+2.	Customization Recommendation: Depending on the processes of your organization, you may want to customize the workflow. We suggest you copy the original workflows rather than changing them directly.
 
-### Step 2: Security Team Reviews
+3.	System Jobs Included: System Jobs are included with the plugin. A new one, "Auto Renew Background Checks," is preset to use the new person attribute of "Auto Renewal Days" and the "Automatic Background Check Renewal (CIA)" workflow. It is configured to run every day at midnight. The other system job, "Update CIA Requests," cannot be modified. This job queries CIA to determine which submitted background checks are complete.
 
-Next the workflow will be sent to the security team for review. They can approve or deny the request for a background check. They can also set the background check type. If permission is not previously received it will preselect for an E-Consent. Once approved the request will be sent to CIA.
 
-![https://i.imgur.com/haWvwxr.png](https://i.imgur.com/haWvwxr.png)
 
-If the security team wants a request can be denied and sent to the original requester with a note. The workflow can then be updated and re-requested.
-
-### Step 3: Manage Outstanding Requests
-
-A Rock job will query CIA for information about outstanding requests every 4 hours.
-![https://i.imgur.com/64xsiql.png](https://i.imgur.com/64xsiql.png)
-
-All background checks can be monitored at Admin Tools > System Settings > CIA. If a background check needs to be updated by CIA, you can click the Clear icon on a previously downloaded report. The report will be removed from Rock and re-downloaded when it becomes available from CIA.
-![https://i.imgur.com/PnGhBUh.png](https://i.imgur.com/PnGhBUh.png)
-
-The background check workflows can be monitored by going to Tools > Workflows, selecting Safety & Security and clicking the  icon to the far right of the CIA Background Check
-
-### Step 4: Complete Background Check
-
-When the request returns from CIA the security team will be notified and can review the report.
-![https://i.imgur.com/vXk1nvy.png](https://i.imgur.com/vXk1nvy.png)
-
-The report is saved locally as a PDF which is restricted by Rock’s security model. The security team reviewer can also follow the link in the workflow to view the document direct from CIA.\
-![https://i.imgur.com/KkUt5wF.png](https://i.imgur.com/KkUt5wF.png)
-
-Once the reviewer passes or fails the applicant the original requester will be notified of the response and the information will be stored on the applicants profile.
-![https://i.imgur.com/xHZuZF3.png](https://i.imgur.com/xHZuZF3.png)
