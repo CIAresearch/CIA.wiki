@@ -77,6 +77,10 @@ b.	To launch the process, click the gear icon at the top of the list and select 
 
 ![image](https://github.com/CIAresearch/CIA/assets/495787/8010cf45-0aa9-4ca9-9ee6-bfdf05b57caa)
 
+c.      To run a renewal on the background checks select the Safety & Security > Automatic Background Check Renewal (CIA) workflow. This will start a new workflow for everyone selected and automatically re-run the background check for everyone selected. If a background check cannot be run for some reason, an email will be sent to you Safety and Security team members allowing them to select a package and continue the process.
+
+d.      If you don't wish to use the included report, you can perform this action from any person report or dataview.
+
 ## Under the Hood
 The CIA plugin is powered by workflows and system jobs to keep your process running seamlessly. Here is more information about your included functions:
 
